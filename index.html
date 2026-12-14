@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Anúncios para o turismo</title>
-<meta name="claude:search" content="Página visual de um serviço de anúncios pagos para negócios de turismo. Tem uma simulação do celular do turista, com e sem o serviço, uma comparação entre só impulsionar e contratar o serviço, dois vídeos curtos em formato vertical, os três passos do trabalho, um relatório de exemplo e os pacotes de 7 dias com preço fixo. Visual em azul oceano profundo com laranja de pôr do sol, feita para abrir no celular e terminar em um botão de contato.">
+<meta name="claude:search" content="Página visual de um serviço de anúncios pagos para negócios de turismo. Fala com donos de pousadas, restaurantes, pizzarias e passeios da Região dos Lagos. Tem uma simulação do celular do turista, com e sem o serviço, uma comparação entre só impulsionar e contratar o serviço, dois vídeos curtos em formato vertical, os três passos do trabalho, um relatório de exemplo e os pacotes de 7 dias com preço fixo. Visual em azul oceano profundo com laranja de pôr do sol, feita para abrir no celular e terminar em um botão de contato.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -145,6 +145,16 @@ footer { padding: 24px 0; text-align: center; font-size: .9rem; color: var(--mut
   .list { animation: none !important; }
   .btn { transition: none; }
 }
+.hero .deal { margin-top: 20px; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.hero .deal b { font-family: var(--display); font-size: 2.6rem; font-weight: 800; color: #ffb23e; line-height: 1; }
+.hero .deal span { color: #dcecf4; font-weight: 600; }
+.cities { margin: 24px 0 16px; display: flex; flex-wrap: wrap; gap: 10px; }
+.faq-h { margin-top: 56px; }
+.faq { margin-top: 24px; display: grid; gap: 12px; max-width: 720px; }
+.faq details { background: var(--paper); border: 1px solid var(--line); border-radius: 20px; padding: 18px 22px; }
+.faq summary { font-weight: 700; font-size: 1.1rem; cursor: pointer; }
+.faq details[open] { border-color: var(--sun); }
+.faq p { margin-top: 10px; color: var(--muted); }
 </style>
 </head>
 <body>
@@ -166,13 +176,14 @@ footer { padding: 24px 0; text-align: center; font-size: .9rem; color: var(--mut
   <div class="wrap">
     <div class="top">
       <span class="handle">@Ednando_osilva</span>
-      <a class="btn" data-cta href="#contato"><span>Quero aparecer</span></a>
+      <a class="btn" data-cta href="#contato"><span>Falar no WhatsApp</span></a>
     </div>
     <div class="hero-grid">
       <div>
-        <h1>Apareça pra quem está <em>de férias.</em></h1>
-        <p class="lead">Anúncios direcionados para o turista certo. Veja, ao lado, como ele enxerga a busca.</p>
-        <div class="actions"><a class="btn" data-cta href="#contato"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg><span>Quero aparecer</span></a></div>
+        <h1>Seu cliente está de férias. <em>Apareça pra ele.</em></h1>
+        <p class="lead">Anúncios pagos para pousadas, restaurantes, pizzarias e passeios da Região dos Lagos. Veja, ao lado, como o turista enxerga a busca.</p>
+        <p class="deal"><b>R$ 290</b><span>a partir de, 7 dias, preço fixo</span></p>
+        <div class="actions"><a class="btn" data-cta href="#contato"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg><span>Falar no WhatsApp</span></a></div>
       </div>
       <div class="sim">
         <div class="seg" role="group" aria-label="Ver a busca do turista">
@@ -203,8 +214,8 @@ footer { padding: 24px 0; text-align: center; font-size: .9rem; color: var(--mut
 <main>
   <section>
     <div class="wrap">
-      <h2>Não é só impulsionar.</h2>
-      <p class="sub">Impulsionar é apertar um botão. O meu serviço define o público, anuncia e mostra o resultado.</p>
+      <h2>Impulsionar sem direção é dinheiro jogado fora.</h2>
+      <p class="sub">Apertar o botão é fácil. Difícil é saber pra quem você está anunciando. Eu cuido disso por você.</p>
       <div class="vs">
         <div class="vs-col bad">
           <div class="big"><svg class="i" aria-hidden="true"><use href="#i-tap"/></svg></div>
@@ -282,17 +293,39 @@ footer { padding: 24px 0; text-align: center; font-size: .9rem; color: var(--mut
     </div>
   </section>
 
+  <section>
+    <div class="wrap">
+      <h2>Onde eu anuncio pra você.</h2>
+      <div class="cities">
+        <span class="pill"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>Búzios</span>
+        <span class="pill"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>Arraial do Cabo</span>
+        <span class="pill"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>Cabo Frio</span>
+        <span class="pill"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>Iguaba Grande</span>
+        <span class="pill"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>Araruama</span>
+      </div>
+      <p class="sub">Pousada, restaurante, pizzaria ou passeio: se o seu cliente vem de férias, dá pra anunciar pra ele.</p>
+
+      <h2 class="faq-h">Dúvidas comuns.</h2>
+      <div class="faq">
+        <details><summary>Preciso entender de anúncio?</summary><p>Não. Você só me manda o criativo (foto ou vídeo do seu negócio). Eu defino o público e coloco no ar.</p></details>
+        <details><summary>Como eu sei se funcionou?</summary><p>No final você recebe um relatório com o alcance e a meta de visualizações do pacote.</p></details>
+        <details><summary>Quanto eu pago?</summary><p>Preço fixo por pacote de 7 dias, a partir de R$ 290. Nada de surpresa no meio do caminho.</p></details>
+        <details><summary>Como eu começo?</summary><p>Toque em "Falar no WhatsApp", conte qual é o seu negócio e eu te explico os próximos passos.</p></details>
+      </div>
+    </div>
+  </section>
+
   <section class="final" id="contato">
     <div class="wrap">
-      <h2>Quero aparecer pro turista.</h2>
-      <a class="btn" data-cta href="#contato"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg><span>Chamar no WhatsApp</span></a>
+      <h2>Coloque o seu negócio na frente de quem veio de férias.</h2>
+      <a class="btn" data-cta href="#contato"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg><span>Falar no WhatsApp</span></a>
       <p class="insta">Instagram: @Ednando_osilva</p>
     </div>
   </section>
 </main>
 
 <footer><div class="wrap">Gestor de tráfego pago · @Ednando_osilva</div></footer>
-<div class="dock"><a class="btn" data-cta href="#contato"><span>Quero aparecer</span></a></div>
+<div class="dock"><a class="btn" data-cta href="#contato"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg><span>Falar no WhatsApp · a partir de R$ 290</span></a></div>
 
 <script>
 // Preencha o número com DDI e DDD, só dígitos. Exemplo: '5522999999999'.
