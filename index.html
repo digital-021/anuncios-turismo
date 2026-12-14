@@ -256,11 +256,11 @@ footer { padding: 24px 0; text-align: center; font-size: .9rem; color: var(--mut
       <p class="sub">Dois vídeos de menos de 30 segundos.</p>
       <div class="vgrid">
         <div class="vitem">
-          <div class="vframe"><video controls playsinline preload="metadata" poster="media/v1.jpg" src="media/v1.mp4"></video></div>
+          <div class="vframe"><video controls playsinline preload="none" poster="media/v1.jpg" src="media/v1.mp4"></video></div>
           <p class="vlabel"><b>1</b>Por que só impulsionar falha</p>
         </div>
         <div class="vitem">
-          <div class="vframe"><video controls playsinline preload="metadata" poster="media/v2.jpg" src="media/v2.mp4"></video></div>
+          <div class="vframe"><video controls playsinline preload="none" poster="media/v2.jpg" src="media/v2.mp4"></video></div>
           <p class="vlabel"><b>2</b>Como funciona o serviço</p>
         </div>
       </div>
@@ -348,6 +348,13 @@ var MENSAGEM = 'Olá! Vi a sua página e quero saber mais sobre o pacote de anú
     a.setAttribute('href', url);
     a.setAttribute('rel', 'noopener');
     if (!temZap && a.closest('.final')) a.querySelector('span').textContent = 'Chamar no Instagram';
+  });
+
+  // Vídeos só tocam quando a pessoa toca no play; ao iniciar um, o outro pausa.
+  var vids = document.querySelectorAll('video');
+  vids.forEach(function (v) {
+    v.autoplay = false; v.pause();
+    v.addEventListener('play', function () { vids.forEach(function (o) { if (o !== v) o.pause(); }); });
   });
 
   // Simulação: o que o turista vê, sem e com o serviço
