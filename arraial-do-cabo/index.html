@@ -161,6 +161,23 @@ footer { padding: 24px 0; text-align: center; font-size: .9rem; color: var(--mut
 .faq details[open] { border-color: var(--sun); }
 .faq p { margin-top: 10px; color: var(--muted); }
 </style>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1481259256798860');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1481259256798860&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
 </head>
 <body>
 
@@ -341,6 +358,7 @@ var MENSAGEM = 'Olá! Vi o anúncio de Arraial do Cabo e quero saber mais sobre 
   document.querySelectorAll('[data-cta]').forEach(function (a) {
     a.setAttribute('href', url);
     a.setAttribute('rel', 'noopener');
+    a.addEventListener('click', function () { if (window.fbq) fbq('track', 'Contact'); });
     if (!temZap && a.closest('.final')) a.querySelector('span').textContent = 'Chamar no Instagram';
   });
 
@@ -348,6 +366,7 @@ var MENSAGEM = 'Olá! Vi o anúncio de Arraial do Cabo e quero saber mais sobre 
   var vids = document.querySelectorAll('video');
   vids.forEach(function (v) {
     v.autoplay = false; v.pause();
+    v.addEventListener('play', function () { if (window.fbq && !v._visto) { v._visto = 1; fbq('trackCustom', 'VideoPlay'); } });
     v.addEventListener('play', function () { vids.forEach(function (o) { if (o !== v) o.pause(); }); });
   });
 
