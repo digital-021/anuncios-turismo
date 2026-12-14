@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Anúncios para o turismo</title>
+<meta name="claude:search" content="Página visual de um serviço de anúncios pagos para negócios de turismo. Tem uma simulação do celular do turista, com e sem o serviço, uma comparação entre só impulsionar e contratar o serviço, dois vídeos curtos em formato vertical, os três passos do trabalho, um relatório de exemplo e os pacotes de 7 dias com preço fixo. Visual em azul oceano profundo com laranja de pôr do sol, feita para abrir no celular e terminar em um botão de contato.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: hero oceano escuro com a simulação do celular, corpo claro com blocos visuais, faixa final escura. O laranja só aparece em botões e no destaque de cada bloco. */
+:root {
+  --ink: #06324a;
+  --sea: #0b6e99;
+  --sun: #ff7a1a;
+  --foam: #f2f8fb;
+  --paper: #ffffff;
+  --muted: #47646f;
+  --line: #d3e3eb;
+  --ok: #1f9d63;
+  --bad: #d8434a;
+  --display: "Bricolage Grotesque", "Arial Narrow", system-ui, sans-serif;
+  --body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--foam); color: var(--ink); font-family: var(--body); font-size: 18px; line-height: 1.5; padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
+h1, h2, h3 { font-family: var(--display); line-height: 1.05; margin: 0; text-wrap: balance; letter-spacing: -0.02em; }
+p { margin: 0; }
+a { color: inherit; }
+svg.i { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.wrap { width: min(1040px, 100% - 40px); margin-inline: auto; }
+:focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; border-radius: 8px; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; background: var(--sun); color: #fff; text-decoration: none; font-weight: 700; font-size: 1.05rem; padding: 16px 28px; border-radius: 999px; box-shadow: 0 10px 30px rgba(255,122,26,.38); transition: transform .15s ease; white-space: nowrap; border: 0; cursor: pointer; font-family: inherit; }
+.btn:hover { transform: translateY(-2px); }
+.btn svg.i { font-size: 1.3em; stroke-width: 2.2; }
+
+/* Hero */
+.hero { background: radial-gradient(circle at 88% 4%, rgba(255,178,62,.5), transparent 42%), linear-gradient(170deg, var(--ink) 0%, #0a557a 62%, #0b6e99 100%); color: #fff; padding: 22px 0 56px; }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 40px; }
+.handle { font-weight: 700; opacity: .92; }
+.top .btn { padding: 10px 18px; font-size: .9rem; box-shadow: none; }
+.hero-grid { display: grid; gap: 36px; align-items: center; }
+.hero h1 { font-size: clamp(2.7rem, 10vw, 4.8rem); font-weight: 800; }
+.hero h1 em { font-style: normal; color: #ffb23e; }
+.hero .lead { margin-top: 18px; font-size: 1.2rem; color: #dcecf4; max-width: 26em; }
+.hero .actions { margin-top: 26px; }
+
+.sim { display: grid; gap: 16px; justify-items: center; }
+.seg { display: inline-grid; grid-template-columns: 1fr 1fr; background: rgba(255,255,255,.14); border-radius: 999px; padding: 5px; width: min(360px, 100%); }
+.seg button { font: inherit; font-weight: 700; font-size: .95rem; color: #fff; background: transparent; border: 0; border-radius: 999px; padding: 12px 8px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: #fff; color: var(--ink); }
+.phone { width: min(330px, 100%); border-radius: 44px; background: #0b1a24; padding: 12px; box-shadow: 0 30px 70px rgba(0,0,0,.45); }
+.screen { background: #f4f7fa; border-radius: 34px; padding: 16px 14px 20px; color: #14232e; display: grid; gap: 12px; min-height: 360px; align-content: start; }
+.search { background: #fff; border-radius: 999px; padding: 12px 18px; font-size: .9rem; font-weight: 600; color: #334; box-shadow: 0 2px 8px rgba(0,0,0,.1); }
+.list { display: none; gap: 12px; }
+.phone[data-mode="sem"] .list.sem, .phone[data-mode="com"] .list.com { display: grid; animation: troca .5s ease both; }
+@keyframes troca { from { opacity: .0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.res { background: #fff; border: 2px solid #e3e8ee; border-radius: 18px; padding: 14px 16px; }
+.res b { display: block; font-size: 1.02rem; }
+.res span { font-size: .85rem; color: #5b6b79; }
+.res .tag { display: inline-block; font-size: .7rem; font-weight: 800; color: #fff; background: #8a97a5; border-radius: 6px; padding: 2px 9px; margin-bottom: 6px; }
+.res.mute { opacity: .55; }
+.res.me { border-color: var(--sun); background: #fff7ea; box-shadow: 0 12px 30px rgba(255,122,26,.4); }
+.res.me .tag { background: var(--sun); }
+.res.ghost { border-style: dashed; background: transparent; opacity: .8; }
+.cap { font-size: .95rem; color: #cfe3ee; text-align: center; min-height: 3em; max-width: 22em; }
+
+/* Seções */
+section { padding: 64px 0; }
+h2 { font-size: clamp(2rem, 6.5vw, 3.2rem); font-weight: 800; max-width: 16em; }
+.sub { margin-top: 12px; color: var(--muted); max-width: 30em; font-size: 1.1rem; }
+
+/* Só impulsionar x serviço */
+.vs { margin-top: 32px; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.vs-col { background: var(--paper); border: 1px solid var(--line); border-radius: 28px; padding: 28px; display: grid; gap: 18px; align-content: start; }
+.vs-col .big { width: 72px; height: 72px; border-radius: 22px; display: grid; place-items: center; font-size: 2.2rem; background: #fde8e9; color: var(--bad); }
+.vs-col.good { border: 3px solid var(--sun); box-shadow: 0 16px 40px rgba(255,122,26,.2); }
+.vs-col.good .big { background: #ffeedd; color: var(--sun); }
+.vs-col h3 { font-size: 1.6rem; font-weight: 800; }
+.vs-col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.vs-col li { display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 1.1rem; }
+.vs-col li svg.i { font-size: 1.5rem; stroke-width: 3; }
+.vs-col.bad li svg.i { color: var(--bad); }
+.vs-col.good li svg.i { color: var(--ok); }
+.tri { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.tri strong { font-family: var(--display); font-size: 1.15rem; margin-right: 6px; }
+.pill { display: inline-flex; align-items: center; gap: 8px; background: var(--ink); color: #fff; font-weight: 700; padding: 10px 18px; border-radius: 999px; }
+.pill svg.i { font-size: 1.2em; }
+
+/* Vídeos */
+.videos { background: var(--ink); color: #fff; }
+.videos .sub { color: #cfe3ee; }
+.vgrid { margin-top: 36px; display: grid; gap: 34px; justify-items: center; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.vitem { width: min(300px, 100%); display: grid; gap: 14px; }
+.vframe { border-radius: 38px; background: #0b1a24; padding: 10px; box-shadow: 0 24px 60px rgba(0,0,0,.45); }
+.vframe video { display: block; width: 100%; aspect-ratio: 9 / 16; border-radius: 29px; background: #000; }
+.vlabel { text-align: center; font-weight: 700; font-size: 1.05rem; }
+.vlabel b { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--sun); margin-right: 8px; font-size: .95rem; }
+
+/* Passos */
+.steps { margin: 32px 0 0; padding: 0; list-style: none; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); counter-reset: s; }
+.steps li { counter-increment: s; background: var(--paper); border: 1px solid var(--line); border-radius: 26px; padding: 26px; display: grid; gap: 14px; }
+.steps .ico { width: 64px; height: 64px; border-radius: 20px; background: var(--ink); color: #fff; display: grid; place-items: center; font-size: 2rem; position: relative; }
+.steps .ico::after { content: counter(s); position: absolute; top: -8px; right: -8px; width: 28px; height: 28px; border-radius: 50%; background: var(--sun); font-family: var(--display); font-weight: 800; font-size: 1rem; display: grid; place-items: center; }
+.steps h3 { font-size: 1.35rem; font-weight: 700; }
+.report { margin-top: 24px; max-width: 520px; background: var(--paper); border: 1px solid var(--line); border-radius: 28px; padding: 28px; box-shadow: 0 20px 50px rgba(6,50,74,.12); }
+.report .lbl { font-weight: 700; color: var(--muted); }
+.report .big { font-family: var(--display); font-weight: 800; font-size: clamp(3rem, 12vw, 4.4rem); letter-spacing: -0.03em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.bar { margin-top: 14px; height: 20px; border-radius: 10px; background: #e3ecf1; overflow: hidden; }
+.bar i { display: block; width: 100%; height: 100%; background: linear-gradient(90deg, var(--sun), #ffb23e); }
+.report .row { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+.ok-chip { background: var(--ok); color: #fff; font-weight: 800; font-size: .95rem; padding: 4px 14px; border-radius: 10px; }
+.report .ex-label { margin-top: 12px; font-size: .85rem; color: #7b8c98; font-weight: 600; }
+
+/* Pacotes */
+.packs { margin-top: 32px; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+.pack { background: var(--paper); border: 1px solid var(--line); border-radius: 28px; padding: 26px; display: grid; gap: 4px; }
+.pack .reach { font-family: var(--display); font-weight: 800; font-size: 1.7rem; line-height: 1.1; }
+.pack .unit { color: var(--muted); font-weight: 600; }
+.pack .price { margin-top: 10px; font-family: var(--display); font-weight: 800; font-size: 3.2rem; color: var(--sun); letter-spacing: -0.03em; line-height: 1; }
+.pack.start { border: 3px solid var(--sun); box-shadow: 0 16px 40px rgba(255,122,26,.22); }
+.pack .tagline { justify-self: start; font-size: .8rem; font-weight: 800; color: #fff; background: var(--sun); border-radius: 8px; padding: 2px 12px; margin-bottom: 6px; }
+.after { margin-top: 20px; color: var(--muted); }
+
+/* Final */
+.final { background: linear-gradient(170deg, var(--ink), #0a557a); color: #fff; text-align: center; padding: 72px 0; }
+.final h2 { margin-inline: auto; }
+.final .btn { margin-top: 28px; font-size: 1.15rem; padding: 18px 34px; }
+.final .insta { margin-top: 20px; font-weight: 600; opacity: .9; }
+footer { padding: 24px 0; text-align: center; font-size: .9rem; color: var(--muted); }
+.dock { position: fixed; inset: auto 0 0 0; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(242,248,251,.94); backdrop-filter: blur(8px); border-top: 1px solid var(--line); display: flex; justify-content: center; z-index: 10; }
+.dock .btn { width: min(520px, 100%); }
+
+@media (min-width: 860px) {
+  .hero-grid { grid-template-columns: 1fr 1fr; }
+  .dock { display: none; }
+  body { padding-bottom: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .list { animation: none !important; }
+  .btn { transition: none; }
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-tap" viewBox="0 0 24 24"><path d="M6 3l12 7.5-5.2 1.5 3 5.5-2.4 1.3-3-5.5L7 17.5z"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V11M10 20V4M16 20v-7M21 20H3"/></symbol>
+  <symbol id="i-img" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="12" cy="12" r="3.5"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14.2c2.6.3 4.5 2.2 4.5 5.3"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8.5 8.5 0 0 1-12.3 7.6L3 21l1.5-5.3A8.5 8.5 0 1 1 21 12z"/></symbol>
+</svg>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="top">
+      <span class="handle">@Ednando_osilva</span>
+      <a class="btn" data-cta href="#contato"><span>Quero aparecer</span></a>
+    </div>
+    <div class="hero-grid">
+      <div>
+        <h1>Apareça pra quem está <em>de férias.</em></h1>
+        <p class="lead">Anúncios direcionados para o turista certo. Veja, ao lado, como ele enxerga a busca.</p>
+        <div class="actions"><a class="btn" data-cta href="#contato"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg><span>Quero aparecer</span></a></div>
+      </div>
+      <div class="sim">
+        <div class="seg" role="group" aria-label="Ver a busca do turista">
+          <button type="button" id="b-sem" aria-pressed="true">Sem o serviço</button>
+          <button type="button" id="b-com" aria-pressed="false">Com o serviço</button>
+        </div>
+        <div class="phone" id="phone" data-mode="sem">
+          <div class="screen">
+            <div class="search">onde comer ou ficar perto de mim</div>
+            <div class="list sem">
+              <div class="res"><span class="tag">Anúncio</span><b>Restaurante do vizinho</b><span>aberto agora</span></div>
+              <div class="res"><span class="tag">Anúncio</span><b>Pousada da esquina</b><span>reserve já</span></div>
+              <div class="res ghost"><b>Seu negócio</b><span>O turista não encontra.</span></div>
+            </div>
+            <div class="list com">
+              <div class="res me"><span class="tag">Anúncio</span><b>Seu negócio</b><span>a poucos minutos de você</span></div>
+              <div class="res mute"><span class="tag">Anúncio</span><b>Restaurante do vizinho</b><span>aberto agora</span></div>
+              <div class="res mute"><span class="tag">Anúncio</span><b>Pousada da esquina</b><span>reserve já</span></div>
+            </div>
+          </div>
+        </div>
+        <p class="cap" id="cap" aria-live="polite">O turista pesquisa e acha o concorrente.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="wrap">
+      <h2>Não é só impulsionar.</h2>
+      <p class="sub">Impulsionar é apertar um botão. O meu serviço define o público, anuncia e mostra o resultado.</p>
+      <div class="vs">
+        <div class="vs-col bad">
+          <div class="big"><svg class="i" aria-hidden="true"><use href="#i-tap"/></svg></div>
+          <h3>Só impulsionar</h3>
+          <ul>
+            <li><svg class="i" aria-hidden="true"><use href="#i-x"/></svg>Público genérico</li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-x"/></svg>Sem estratégia</li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-x"/></svg>Sem relatório</li>
+          </ul>
+        </div>
+        <div class="vs-col good">
+          <div class="big"><svg class="i" aria-hidden="true"><use href="#i-target"/></svg></div>
+          <h3>Contratar o serviço</h3>
+          <ul>
+            <li><svg class="i" aria-hidden="true"><use href="#i-ok"/></svg>Público certo</li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-ok"/></svg>Anúncio direcionado</li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-ok"/></svg>Relatório de alcance</li>
+          </ul>
+        </div>
+      </div>
+      <div class="tri">
+        <strong>O público certo é definido por:</strong>
+        <span class="pill"><svg class="i" aria-hidden="true"><use href="#i-users"/></svg>Quem</span>
+        <span class="pill"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>Onde</span>
+        <span class="pill"><svg class="i" aria-hidden="true"><use href="#i-cal"/></svg>Quando</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="videos" id="videos">
+    <div class="wrap">
+      <h2>Veja em vídeo.</h2>
+      <p class="sub">Dois vídeos de menos de 30 segundos.</p>
+      <div class="vgrid">
+        <div class="vitem">
+          <div class="vframe"><video controls playsinline preload="metadata" poster="media/v1.jpg" src="media/v1.mp4"></video></div>
+          <p class="vlabel"><b>1</b>Por que só impulsionar falha</p>
+        </div>
+        <div class="vitem">
+          <div class="vframe"><video controls playsinline preload="metadata" poster="media/v2.jpg" src="media/v2.mp4"></video></div>
+          <p class="vlabel"><b>2</b>Como funciona o serviço</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Você faz só uma parte.</h2>
+      <ol class="steps">
+        <li><div class="ico"><svg class="i" aria-hidden="true"><use href="#i-img"/></svg></div><h3>Manda o criativo</h3></li>
+        <li><div class="ico"><svg class="i" aria-hidden="true"><use href="#i-target"/></svg></div><h3>Eu direciono ao público certo</h3></li>
+        <li><div class="ico"><svg class="i" aria-hidden="true"><use href="#i-chart"/></svg></div><h3>Você recebe o relatório</h3></li>
+      </ol>
+      <div class="report" role="img" aria-label="Exemplo ilustrativo de relatório: 50.000 pessoas alcançadas, meta de 50 mil visualizações atingida">
+        <div class="lbl">Relatório de alcance</div>
+        <div class="big">50.000</div>
+        <div class="lbl">pessoas alcançadas</div>
+        <div class="bar"><i></i></div>
+        <div class="row"><span class="lbl">Meta: 50 mil visualizações</span><span class="ok-chip">✓ Meta atingida</span></div>
+        <div class="ex-label">Exemplo ilustrativo, não é o resultado de um cliente.</div>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:var(--paper);border-block:1px solid var(--line)">
+    <div class="wrap">
+      <h2>7 dias, preço fixo.</h2>
+      <div class="packs">
+        <div class="pack start"><span class="tagline">A partir de</span><span class="reach">até 50 mil</span><span class="unit">visualizações</span><span class="price">R$ 290</span></div>
+        <div class="pack"><span class="reach">até 80 mil</span><span class="unit">visualizações</span><span class="price">R$ 449</span></div>
+        <div class="pack"><span class="reach">até 100 mil</span><span class="unit">visualizações</span><span class="price">R$ 649</span></div>
+      </div>
+      <p class="after">Pacotes de 15 e 30 dias sob orçamento.</p>
+    </div>
+  </section>
+
+  <section class="final" id="contato">
+    <div class="wrap">
+      <h2>Quero aparecer pro turista.</h2>
+      <a class="btn" data-cta href="#contato"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg><span>Chamar no WhatsApp</span></a>
+      <p class="insta">Instagram: @Ednando_osilva</p>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">Gestor de tráfego pago · @Ednando_osilva</div></footer>
+<div class="dock"><a class="btn" data-cta href="#contato"><span>Quero aparecer</span></a></div>
+
+<script>
+// Preencha o número com DDI e DDD, só dígitos. Exemplo: '5522999999999'.
+// Enquanto estiver vazio, os botões levam ao Instagram.
+var WHATSAPP_NUMERO = '5521970220391';
+var INSTAGRAM = 'https://www.instagram.com/Ednando_osilva';
+var MENSAGEM = 'Olá! Vi a sua página e quero saber mais sobre o pacote de anúncios para o meu negócio.';
+
+(function () {
+  var temZap = /^\d{12,13}$/.test(WHATSAPP_NUMERO);
+  var url = temZap ? 'https://wa.me/' + WHATSAPP_NUMERO + '?text=' + encodeURIComponent(MENSAGEM) : INSTAGRAM;
+  document.querySelectorAll('[data-cta]').forEach(function (a) {
+    a.setAttribute('href', url);
+    a.setAttribute('rel', 'noopener');
+    if (!temZap && a.closest('.final')) a.querySelector('span').textContent = 'Chamar no Instagram';
+  });
+
+  // Simulação: o que o turista vê, sem e com o serviço
+  var phone = document.getElementById('phone');
+  var cap = document.getElementById('cap');
+  var bSem = document.getElementById('b-sem');
+  var bCom = document.getElementById('b-com');
+  var textos = {
+    sem: 'O turista pesquisa e acha o concorrente.',
+    com: 'Com o serviço, o seu negócio aparece primeiro.'
+  };
+  var tocou = false;
+  function modo(m) {
+    phone.setAttribute('data-mode', m);
+    bSem.setAttribute('aria-pressed', String(m === 'sem'));
+    bCom.setAttribute('aria-pressed', String(m === 'com'));
+    cap.textContent = textos[m];
+  }
+  bSem.addEventListener('click', function () { tocou = true; modo('sem'); });
+  bCom.addEventListener('click', function () { tocou = true; modo('com'); });
+  setTimeout(function () { if (!tocou) modo('com'); }, 2600);
+})();
+</script>
+</body>
+</html>
